@@ -12,6 +12,6 @@ public class MobDropsRecipeSourceProvider implements RecipeSourceProvider {
 
     @Override
     public RecipeSource create(SourceContext sourceContext) {
-        return null;
+        return new MobDropsRecipeSource();
     }
 }

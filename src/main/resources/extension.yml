@@ -15,6 +15,9 @@ authors:
 supported-languages:
   - en_US
 
+resource-packs:
+  - cer_mobdrops_gui
+
 integration-defaults:
   mode: ask
   cultivation: false

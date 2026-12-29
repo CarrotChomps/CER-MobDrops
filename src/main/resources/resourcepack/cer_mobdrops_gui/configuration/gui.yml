@@ -1,0 +1,6 @@
+images:
+  cer_mobdrops_gui:default_recipe_down_gui:
+    file: cer_mobdrops_gui:gui/default_recipe_down_gui.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

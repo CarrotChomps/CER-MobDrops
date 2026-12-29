@@ -1,0 +1,5 @@
+author: CarrotChomps
+version: 1.0.0
+description: CraftEngineRecipe MobDrops GUI resources
+namespace: cer_mobdrops_gui
+enable: true
