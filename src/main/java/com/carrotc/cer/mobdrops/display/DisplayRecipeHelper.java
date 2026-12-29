@@ -14,37 +14,63 @@ import java.util.stream.Collectors;
 
 public class DisplayRecipeHelper {
 
-
-    public DisplayRecipe fromLootTable(
-            EntityType type,
-            LootTable lootTable,
+    public DisplayRecipe fromMob(
+            String id,
+            String name,
+            RecipeItem icon,
             List<RecipeResult> results
     ) {
-        String name = getMobName(type);
-        String id = lootTable.getKey() + "_loot_table";
+        return fromMob(id, name, icon, results, null);
+    }
 
-        RecipeItem icon = getSpawnEggIcon(type)
-                .withName(name);
-
+    public DisplayRecipe fromMob(
+            String id,
+            String name,
+            RecipeItem icon,
+            List<RecipeResult> results,
+            String source
+    ) {
         RecipeWorkstation workstation = new RecipeWorkstation(
-                id,
-                icon,
-                name + " Drops"
+                id, icon.withName(name), name + " Drops"
         );
 
-        RecipeLayout layout = getMobDropLayout(name);
+        List<RecipeIngredient> ingredients =
+                source == null || source.isBlank()
+                        ? List.of()
+                        : List.of(new RecipeIngredient(
+                        List.of(RecipeItem.of(source)),
+                        1,
+                        4,
+                        RecipeIngredient.Role.TOOL
+                ));
 
         return new DisplayRecipe(
                 id,
                 workstation,
-                layout,
-                List.of(),
+                getMobDropLayout(name, source != null && !source.isBlank()),
+                ingredients,
                 results,
                 List.of("Obtained by killing " + name),
                 null,
                 null
         );
     }
+
+
+    public DisplayRecipe fromLootTable(
+            EntityType type,
+            LootTable lootTable,
+            List<RecipeResult> results
+    ) {
+        return fromMob(
+                lootTable.getKey() + "_loot_table",
+                getMobName(type),
+                getSpawnEggIcon(type),
+                results,
+                getSpawnEggIcon(type).id()
+        );
+    }
+
     public RecipeResult fromMobDrop(MobDrop drop, int slot) {
         List<String> lore = new ArrayList<>();
 
@@ -58,9 +84,14 @@ public class DisplayRecipeHelper {
         lore.add("<gray>Quantity: <white>" + quantity);
 
         if (drop.chance() != null) {
-            lore.add("<gray>Drop Chance: <green>"
-                    + String.format(Locale.ROOT, "%.2f%%",
-                    drop.chance() * 100));
+            lore.add("<gray>Base Drop Chance: <green>"
+                    + String.format(
+                    Locale.ROOT,
+                    "%.2f%%",
+                    drop.chance() * 100
+            ));
+        } else {
+            lore.add("<gray>Base Drop Chance: <yellow>Variable");
         }
 
         if (!drop.conditions().isEmpty()) {
@@ -90,7 +121,7 @@ public class DisplayRecipeHelper {
                 .collect(Collectors.joining(" "));
     }
 
-    private RecipeItem getSpawnEggIcon(EntityType type) {
+    public RecipeItem getSpawnEggIcon(EntityType type) {
         String mobName = type.getKey().toString().toLowerCase();
 
         Material egg = Material.matchMaterial(
@@ -104,12 +135,17 @@ public class DisplayRecipeHelper {
         return RecipeItem.of(egg.getKey().toString());
     }
 
-    private RecipeLayout getMobDropLayout(String mobName) {
+    private RecipeLayout getMobDropLayout(
+            String mobName, boolean hasSource
+    ) {
         String title = "<white><shift:-8>"
                 + "<image:cer_mobdrops_gui:default_recipe_down_gui>"
                 + "<shift:-168><dark_gray>"
                 + mobName + " Drops";
 
-        return new RecipeLayout(6, title, 4, 49, 45, 48, 53);
+        return new RecipeLayout(
+                6, title, hasSource ? -1 : 4,
+                49, 45, 48, 53
+        );
     }
 }

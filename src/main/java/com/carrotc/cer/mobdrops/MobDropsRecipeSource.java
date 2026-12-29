@@ -9,7 +9,8 @@ import java.util.List;
 public final class MobDropsRecipeSource implements RecipeSource {
 
     private final List<MobDropSource> sources = List.of(
-            new VanillaMobDropSource()
+            new VanillaMobDropSource(),
+            new MythicMobDropSource()
     );
 
     @Override
