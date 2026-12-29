@@ -27,9 +27,9 @@ public final class VanillaLootTableResolver {
         JsonObject json = JsonParser.parseReader(reader)
                 .getAsJsonObject();
 
-        Bukkit.getLogger().info(gson.toJson(json));
+//        Bukkit.getLogger().info(gson.toJson(json));
 
-        Bukkit.getLogger().info("[MobDrops DEBUG] " + json.toString());
+//        Bukkit.getLogger().info("[MobDrops DEBUG] " + json.toString());
 
         return gson.fromJson(json, LootTableData.class);
     }
